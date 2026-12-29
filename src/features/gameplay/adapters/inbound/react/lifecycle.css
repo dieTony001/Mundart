@@ -1,0 +1,53 @@
+.game-phase-overlay {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(10, 25, 20, 0.48);
+  backdrop-filter: blur(7px);
+}
+
+.game-phase-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  min-width: min(78%, 280px);
+  padding: 24px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 26px;
+  color: #fff9eb;
+  background: rgba(24, 52, 42, 0.94);
+  box-shadow: 0 18px 50px rgba(8, 25, 16, 0.34);
+  text-align: center;
+}
+
+.game-phase-card strong {
+  font-size: clamp(26px, 8vw, 42px);
+  line-height: 1;
+}
+
+.game-phase-card span {
+  color: rgba(235, 245, 221, 0.76);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.game-phase-card button {
+  appearance: none;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #23372b;
+  background: #f9dfa0;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.game-phase-card button:focus-visible {
+  outline: 3px solid rgba(255, 250, 232, 0.92);
+  outline-offset: 4px;
+}
+

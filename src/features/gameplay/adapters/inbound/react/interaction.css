@@ -1,0 +1,225 @@
+.playfield {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.playfield--hitstop .letter-projectile,
+.playfield--hitstop .shot-layer,
+.playfield--hitstop .word-creature {
+  animation-play-state: paused !important;
+}
+
+.word-creature {
+  appearance: none;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.word-creature:active {
+  filter: brightness(1.14) drop-shadow(0 0 8px rgba(255, 245, 215, 0.42));
+}
+
+.word-creature:focus-visible {
+  outline: 3px solid rgba(255, 250, 232, 0.92);
+  outline-offset: 5px;
+}
+
+.shot-layer {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.shot-line {
+  stroke: rgba(245, 220, 165, 0.42);
+  stroke-width: 0.35;
+  stroke-linecap: round;
+  stroke-dasharray: 2 2;
+  animation: shot-line-fade 220ms ease-out forwards;
+}
+
+.shot-projectile {
+  fill: #fff4e3;
+  filter: drop-shadow(0 0 3px rgba(247, 219, 155, 0.95));
+}
+
+.letter-projectile {
+  position: absolute;
+  z-index: 7;
+  display: grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  color: #fffaec;
+  font-size: clamp(18px, 5vw, 28px);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow:
+    0 2px 8px rgba(12, 30, 25, 0.72),
+    0 0 10px rgba(245, 223, 166, 0.38);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation-name: letter-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: left, top;
+}
+
+.letter-projectile--impact {
+  z-index: 9;
+  color: #ff526f;
+  font-size: clamp(23px, 6.2vw, 35px);
+  text-shadow:
+    0 2px 8px rgba(54, 4, 14, 0.8),
+    0 0 14px rgba(255, 82, 111, 0.82);
+}
+
+.movement-zone {
+  position: absolute;
+  z-index: 2;
+  right: 4%;
+  bottom: 0;
+  left: 4%;
+  border-top: 1px solid rgba(182, 255, 195, 0.08);
+  background: linear-gradient(180deg, transparent, rgba(65, 160, 112, 0.055));
+  pointer-events: none;
+}
+
+.movement-zone span {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  color: rgba(197, 224, 211, 0.2);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.movement-zone span.movement-zone-feedback--correct {
+  color: rgba(223, 255, 205, 0.92);
+  font-size: clamp(12px, 3.2vw, 15px);
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 10px rgba(190, 255, 168, 0.24);
+  text-transform: none;
+}
+
+.player {
+  transition: left 70ms linear;
+  will-change: left;
+  pointer-events: none;
+}
+
+.player--invulnerable {
+  animation: player-invulnerable 220ms ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 9px rgba(210, 236, 255, 0.52));
+}
+
+.player--hitstop {
+  animation: player-hitstop 70ms ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 12px rgba(255, 211, 220, 0.7));
+}
+
+.player--hitstop .player-eye {
+  top: 34%;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  color: #263c34;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.player--hitstop .player-eye-left {
+  left: 18%;
+}
+
+.player--hitstop .player-eye-right {
+  right: 18%;
+}
+
+.player--hidden {
+  opacity: 0;
+  animation: none;
+}
+
+.player--respawning {
+  animation: player-respawn-blink 140ms steps(2, end) infinite;
+}
+
+@keyframes shot-line-fade {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes letter-fall {
+  to {
+    left: var(--projectile-impact-x);
+    top: var(--projectile-end-y);
+  }
+}
+
+@keyframes player-invulnerable {
+  from {
+    opacity: 0.48;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes player-hitstop {
+  from {
+    transform: translateX(-50%) translateX(-2px);
+  }
+  to {
+    transform: translateX(-50%) translateX(2px);
+  }
+}
+
+@keyframes player-respawn-blink {
+  0%,
+  48% {
+    opacity: 0.28;
+  }
+  52%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player--invulnerable,
+  .player--hitstop,
+  .player--respawning,
+  .shot-line {
+    animation: none;
+  }
+
+  .player {
+    transition: none;
+  }
+}
+
